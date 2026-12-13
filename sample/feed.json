@@ -1,70 +1,11 @@
 {
   "fetchedAt": "2026-11-22T07:00:12.000Z",
   "timeToFetchInMs": 4321,
-  "categories": [
-    {
-      "name": "News",
-      "color": "#a5c7fa",
-      "backgroundColor": "#243e59"
-    },
-    {
-      "name": "Tech",
-      "color": "#74e8ca",
-      "backgroundColor": "#1f4e36"
-    },
-    {
-      "name": "Entertainment",
-      "color": "#f8c062",
-      "backgroundColor": "#5c3711",
-      "rules": {
-        "removeItemsWithTitleIncluding": [
-          "football"
-        ]
-      }
-    },
-    {
-      "name": "Unused category"
-    },
-    {
-      "name": "Science",
-      "color": "#d8b4fe",
-      "backgroundColor": "#3b1f59"
-    },
-    {
-      "name": "Comics",
-      "color": "#fde68a",
-      "backgroundColor": "#4d3d0f"
-    },
-    {
-      "name": "Music",
-      "color": "#f9a8d4",
-      "backgroundColor": "#591f3e"
-    },
-    {
-      "name": "Podcasts",
-      "color": "#fca5a5",
-      "backgroundColor": "#5c1d1d",
-      "rules": {
-        "maxNumberOfItems": 1
-      }
-    },
-    {
-      "name": "Weather",
-      "color": "#bae6fd",
-      "backgroundColor": "#0c3a4d"
-    },
-    {
-      "name": "A category with a rather long name to test wrapping"
-    }
-  ],
   "feeds": [
     {
       "feedData": {
         "name": "Daily News",
         "url": "https://news.example.com/rss.xml",
-        "categoriesNames": [
-          "News"
-        ],
         "rules": {
           "maxNumberOfItems": 3
         },
@@ -76,10 +17,6 @@
     {
       "feedData": {
         "url": "https://tech.example.org/feed",
-        "categoriesNames": [
-          "Tech",
-          "News"
-        ],
         "feedTitle": "Tech Weekly (no configured name)",
         "feedIcon": "media/icon-green.svg",
         "feedHomeLink": "https://tech.example.org/"
@@ -89,9 +26,6 @@
       "feedData": {
         "name": "Blog without icon nor home link",
         "url": "https://blog.example.net/index.xml",
-        "categoriesNames": [
-          "Tech"
-        ],
         "feedTitle": "A personal blog",
         "feedIcon": null
       }
@@ -100,9 +34,6 @@
       "feedData": {
         "name": "Cinema (silent)",
         "url": "https://cinema.example.com/rss",
-        "categoriesNames": [
-          "Entertainment"
-        ],
         "rules": {
           "maxAgeInHours": 12,
           "removeItemsWithTitleIncluding": [
@@ -119,10 +50,7 @@
       "error": "Failed to fetch feed 'Broken feed' (https://broken.example.com/rss) : fetch failed",
       "feedData": {
         "name": "Broken feed",
-        "url": "https://broken.example.com/rss",
-        "categoriesNames": [
-          "Entertainment"
-        ]
+        "url": "https://broken.example.com/rss"
       }
     },
     {
@@ -135,9 +63,6 @@
       "feedData": {
         "name": "Science Daily",
         "url": "https://science.example.com/rss",
-        "categoriesNames": [
-          "Science"
-        ],
         "rules": {
           "maxAgeInHours": 24
         },
@@ -150,10 +75,6 @@
       "feedData": {
         "name": "Space News",
         "url": "https://space.example.org/atom.xml",
-        "categoriesNames": [
-          "Science",
-          "News"
-        ],
         "feedTitle": "Space News",
         "feedIcon": "media/icon-teal.svg",
         "feedHomeLink": "https://space.example.org/"
@@ -163,9 +84,6 @@
       "feedData": {
         "name": "Webcomic",
         "url": "https://comic.example.com/feed.xml",
-        "categoriesNames": [
-          "Comics"
-        ],
         "feedTitle": "A daily webcomic",
         "feedIcon": "media/icon-gray.svg",
         "feedHomeLink": "https://comic.example.com/"
@@ -175,9 +93,6 @@
       "feedData": {
         "name": "Music Reviews",
         "url": "https://music.example.net/rss",
-        "categoriesNames": [
-          "Music"
-        ],
         "rules": {
           "maxNumberOfItems": 2
         },
@@ -190,11 +105,6 @@
       "feedData": {
         "name": "Podcast with a broken icon",
         "url": "https://podcast.example.com/feed",
-        "categoriesNames": [
-          "Podcasts",
-          "Music",
-          "Entertainment"
-        ],
         "feedTitle": "Podcast Weekly",
         "feedIcon": "media/missing-icon.png",
         "feedHomeLink": "https://podcast.example.com/"
@@ -204,10 +114,6 @@
       "feedData": {
         "name": "Local Weather (silent)",
         "url": "https://weather.example.com/rss",
-        "categoriesNames": [
-          "Weather",
-          "News"
-        ],
         "rules": {
           "maxAgeInHours": 6
         },
@@ -220,9 +126,6 @@
       "feedData": {
         "name": "Old blog (silent)",
         "url": "https://old-blog.example.org/rss.xml",
-        "categoriesNames": [
-          "A category with a rather long name to test wrapping"
-        ],
         "rules": {
           "maxAgeInHours": 48,
           "maxNumberOfItems": 5,
@@ -243,20 +146,14 @@
       "error": "Failed to fetch feed 'Slow server' (https://slow.example.com/feed) : The operation was aborted due to timeout",
       "feedData": {
         "name": "Slow server",
-        "url": "https://slow.example.com/feed",
-        "categoriesNames": [
-          "Science"
-        ]
+        "url": "https://slow.example.com/feed"
       }
     },
     {
       "error": "Failed to fetch feed 'Moved feed' (https://moved.example.net/rss) : Status code 404 Not Found",
       "feedData": {
         "name": "Moved feed",
-        "url": "https://moved.example.net/rss",
-        "categoriesNames": [
-          "Music"
-        ]
+        "url": "https://moved.example.net/rss"
       }
     }
   ],
@@ -286,7 +183,7 @@
     },
     {
       "feedUrl": "https://tech.example.org/feed",
-      "title": "Item from a feed with two categories and a portrait image",
+      "title": "Item with a portrait image",
       "link": "https://tech.example.org/posts/2",
       "image": "media/portrait.svg",
       "pubDate": "2026-11-22T04:10:00.000Z"
@@ -300,14 +197,14 @@
     },
     {
       "feedUrl": "https://space.example.org/atom.xml",
-      "title": "Item from a feed with two categories, without image",
+      "title": "Item without image",
       "link": "https://space.example.org/posts/1",
       "image": null,
       "pubDate": "2026-11-22T01:45:00.000Z"
     },
     {
       "feedUrl": "https://podcast.example.com/feed",
-      "title": "Episode 42: item from a feed with a broken icon and three categories",
+      "title": "Episode 42: item from a feed with a broken icon",
       "link": "https://podcast.example.com/episodes/42",
       "image": "media/square.svg",
       "pubDate": "2026-11-21T23:10:00.000Z"

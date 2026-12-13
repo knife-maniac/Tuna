@@ -15,15 +15,3 @@ function timeAgo(dateAsString) {
     return `${years} year${years === 1 ? '' : 's'} ago`;
 }
 
-function createCategoryTag(categoryData) {
-    const tag = document.createElement('span');
-    tag.className = 'category-tag';
-    if (categoryData.color && categoryData.backgroundColor) {
-        tag.style.color = categoryData.color;
-        tag.style.backgroundColor = categoryData.backgroundColor;
-    }
-    tag.textContent = categoryData.name;
-    tag.dataset.category = categoryData.name;
-    return tag;
-}
-

@@ -15,7 +15,6 @@ export interface IExtractedFeedData extends IFeedConfiguration {
 
 export type IExtractedItem = {
     feedUrl: string;
-    category?: string;
     title: string;
     link: string;
     pubDate: string | null;

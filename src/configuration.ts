@@ -4,21 +4,12 @@ import { IRules } from './transformer';
 export interface IAppConfiguration {
     name: string,
     feeds: IFeedConfiguration[],
-    categories?: IFeedCategory[],
     rules?: IRules
 }
 
 export interface IFeedConfiguration {
     url: string,
     name?: string,
-    categoriesNames?: string[],
-    rules?: IRules
-}
-
-interface IFeedCategory {
-    name: string,
-    color?: string,
-    backgroundColor?: string,
     rules?: IRules
 }
 
@@ -28,26 +19,6 @@ export const CONFIG: IAppConfiguration = {
     rules: { // These rules are applied to all items
         maxAgeInHours: 36
     },
-    categories: [
-        {
-            name: 'Entertainment',
-            color: '#f8c062',
-            backgroundColor: '#5c3711',
-            rules: { // Rules are apply to all items from feed in the "Entertainment" category
-                removeItemsWithTitleIncluding: ['war', 'football', 'politics']
-            },
-        },
-        {
-            name: 'News',
-            color: '#a5c7fa',
-            backgroundColor: '#243e59'
-        },
-        {
-            name: 'Tech',
-            color: '#74e8ca',
-            backgroundColor: '#1f4e36'
-        }
-    ],
     feeds: [
         // Entertainment
         {
@@ -56,7 +27,6 @@ export const CONFIG: IAppConfiguration = {
             rules: { // These rules are applied only to items from this feed
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Entertainment']
         },
 
         // General News
@@ -66,7 +36,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['News']
         },
         {
             name: 'BBC',
@@ -74,7 +43,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['News']
         },
         {
             name: 'Ars Technica (general)',
@@ -82,7 +50,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['News']
         },
 
         // Technology News
@@ -92,7 +59,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech', 'News']
         },
         {
             name: 'Hacker News',
@@ -100,7 +66,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech', 'News']
         },
 
         // Technology blogs
@@ -110,7 +75,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech']
         },
         {
             name: 'Anil Dash',
@@ -118,7 +82,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech']
         },
         {
             name: 'Josh Blais',
@@ -126,7 +89,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech']
         },
         {
             name: 'Max van IJsselmuiden',
@@ -134,7 +96,6 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech']
         },
         {
             name: 'Minas Karamanis',
@@ -142,10 +103,8 @@ export const CONFIG: IAppConfiguration = {
             rules: {
                 maxNumberOfItems: 2
             },
-            categoriesNames: ['Tech']
         },
 
-        // Non-categorized feeds
         {
             name: 'マリウス',
             url: 'https://xn--gckvb8fzb.com/rss',

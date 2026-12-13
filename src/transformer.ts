@@ -81,9 +81,6 @@ export function transform(extractedFeeds: IFeedExtractionResult[], config: IAppC
         }
     });
 
-    // TODO: Group by categories
-    // TODO: Apply category-specific rules to items
-
     // Apply global rules to items
     items = apply(items, config.rules);
 

@@ -1,4 +1,4 @@
-function createItemElement(item, feedData, categories) {
+function createItemElement(item, feedData) {
     const li = document.createElement('li');
     li.className = 'item';
 
@@ -32,18 +32,6 @@ function createItemElement(item, feedData, categories) {
     feedTitle.textContent = feedData.name || feedData.feedTitle || 'Unknown Feed';
     feedTitle.className = 'feed-title';
     feedTitleContainer.appendChild(feedTitle);
-
-    // Category tag
-    if (feedData.categoriesNames) {
-        const categoriesWrapper = document.createElement('div');
-        categoriesWrapper.className = 'categories-wrapper';
-        feedData.categoriesNames.forEach(categoryName => {
-            const category = categories.find(c => c.name === categoryName);
-            const tag = createCategoryTag(category);
-            categoriesWrapper.appendChild(tag);
-        });
-        header.appendChild(categoriesWrapper);
-    }
 
     // Score badge (if score is available)
     if (item.score !== undefined) {
@@ -125,7 +113,7 @@ async function load() {
         if (!res.ok) throw new Error(await res.text());
 
         // Parse the JSON response
-        const { fetchedAt, categories, items, feeds } = await res.json();
+        const { fetchedAt, items, feeds } = await res.json();
         status.textContent = '';
         if (fetchedAt && fetchedEl) {
             fetchedEl.textContent = `Updated ${timeAgo(fetchedAt)}`;
@@ -142,7 +130,7 @@ async function load() {
         // Create and append list items for each feed item
         items.forEach(item => {
             const feed = feeds.find(f => f.feedData.url === item.feedUrl) || { feedData: {} };
-            const li = createItemElement(item, feed.feedData, categories);
+            const li = createItemElement(item, feed.feedData);
             list.appendChild(li);
         });
     } catch (err) {

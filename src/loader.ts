@@ -3,7 +3,6 @@ import { Client } from 'basic-ftp';
 import 'dotenv/config';
 import fs from 'fs/promises';
 
-import { IAppConfiguration } from './configuration.js';
 import { MEDIA_DIR, downloadImages } from './downloader.js';
 import { IExtractedItem } from './extractor.js';
 import { IFeedTransformationResult } from './transformer.js';
@@ -12,7 +11,6 @@ import { IFeedTransformationResult } from './transformer.js';
 interface IDigest {
     fetchedAt: string;
     timeToFetchInMs: number;
-    categories: IAppConfiguration['categories'];
     feeds: IFeedTransformationResult[];
     items: IExtractedItem[];
 }

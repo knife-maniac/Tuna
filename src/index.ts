@@ -15,7 +15,6 @@ async function main() {
     load({
         fetchedAt,
         timeToFetchInMs,
-        categories: CONFIG.categories,
         feeds,
         items
     });

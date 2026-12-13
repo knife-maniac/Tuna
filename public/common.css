@@ -9,15 +9,12 @@ html {
     --background-color: #f7f7f8;
     --background-contrast-color: #9f9fa9;
     --shadow-color: rgba(0, 0, 0, 0.1);
-    --accent-color: #ff3333;
+    --accent-color: #7b96fe;
     --accent-filter: brightness(0) saturate(100%) invert(79%) sepia(52%) saturate(3220%) hue-rotate(331deg) brightness(99%) contrast(108%);
-    --default-tag-color: #f8c062;
-    --default-tag-background-color: #5c3711;
+    --link-color: var(--accent-color);
 }
 
 html[data-theme=dark] {
-    color-scheme: dark;
-
     --header-color: #000000;
     --title-color: #ffffff;
     --main-background-color: #121212;
@@ -191,6 +188,7 @@ main {
 }
 
 .item a {
+    color: var(--link-color);
     text-decoration: none;
 }
 
@@ -200,22 +198,4 @@ main {
 
 .item .description {
     display: none;
-}
-
-.item .categories-wrapper {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-left: auto;
-}
-
-.item .category-tag {
-    background-color: var(--default-tag-background-color);
-    border-radius: var(--border-radius);
-    color: var(--default-tag-color);
-    overflow: hidden;
-    padding: 0.3rem 1.2rem;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
