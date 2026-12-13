@@ -24,7 +24,7 @@ interface IFeedCategory {
 
 
 export const CONFIG: IAppConfiguration = {
-    name: 'safran',
+    name: 'tuna',
     rules: { // These rules are applied to all items
         maxAgeInHours: 36
     },

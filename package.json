@@ -1,7 +1,7 @@
 {
-  "name": "safran",
+  "name": "tuna",
   "version": "0.1.0",
-  "description": "Self-hosted Aggregator For RSS/Atom News",
+  "description": "The Ultimate News Aggregator",
   "license": "ISC",
   "author": "Ruben Quast",
   "type": "module",
