@@ -10,7 +10,7 @@ html {
     --background-contrast-color: #9f9fa9;
     --shadow-color: rgba(0, 0, 0, 0.1);
     --accent-color: #7b96fe;
-    --accent-filter: brightness(0) saturate(100%) invert(79%) sepia(52%) saturate(3220%) hue-rotate(331deg) brightness(99%) contrast(108%);
+    --accent-filter: brightness(0) saturate(100%) invert(54%) sepia(79%) saturate(1018%) hue-rotate(200deg) brightness(99%) contrast(103%);
     --link-color: var(--accent-color);
 }
 
@@ -58,20 +58,24 @@ header {
     z-index: 20;
 }
 
-header h1 {
+header .title {
+    align-items: center;
+    display: flex;
+    gap: 0.35rem;
+    margin-right: auto;
+    text-decoration: none;
+}
+
+header .title img {
+    height: 1.7rem;
+    opacity: 1;
+}
+
+header a.title h1 {
     color: var(--title-color);
     cursor: pointer;
     font-size: 2rem;
     margin: 0;
-}
-
-header h1 #dot {
-    color: var(--accent-color);
-}
-
-header a.title {
-    margin-right: auto;
-    text-decoration: none;
 }
 
 header a.icon {

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/images/icon.svg" alt="Tuna logo" width="96" />
+<img src="public/images/app-icon.png" alt="Tuna logo" width="96" />
 
 <h1>Tuna</h1>
 
