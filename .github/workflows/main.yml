@@ -2,6 +2,7 @@ name: Tuna CI/CD
 
 on:
   push:
+    branches: ["main"]
 
 # One run at a time, so two pushes never upload to the same place together
 concurrency:
@@ -76,8 +77,8 @@ jobs:
     - name: Take screenshots
       run: |
         mkdir screenshots
-        npx -y playwright@1.66.0 screenshots --viewport-size=1280,800 --wait-for-timeout=1000 http://localhost:8080/ screenshots/desktop.png
-        npx -y playwright@1.66.0 screenshots --device="Pixel 7" --wait-for-timeout=1000 http://localhost:8080/ screenshots/mobile.png
+        npx -y playwright@1.66.0 screenshot --viewport-size=1280,800 --wait-for-timeout=1000 http://localhost:8080/ screenshots/desktop.png
+        npx -y playwright@1.66.0 screenshot --device="Pixel 7" --wait-for-timeout=1000 http://localhost:8080/ screenshots/mobile.png
 
     # The screenshots branch only holds the last screenshots, the README shows them from there
     - name: Publish screenshots on the screenshots branch
