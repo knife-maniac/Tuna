@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+
+<!-- Shows the viewer in a phone and a laptop. screenshot.js serves this page from the dev server, so that paths start from public/ -->
+
+<head>
+    <title>Tuna screenshot</title>
+    <meta charset="utf-8" />
+    <style>
+        @font-face {
+            font-family: 'Montserrat';
+            src: url(/fonts/Montserrat.ttf);
+        }
+
+        :root {
+            --phone-scale: 0.5;
+            --laptop-scale: 0.65;
+            --browser-color: #2e2f33;
+            --browser-dark-color: #1f1f22;
+            --browser-text-color: #e8eaed;
+            --browser-icon-color: #9aa0a6;
+        }
+
+        body {
+            background: transparent;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+        }
+
+        svg {
+            fill: none;
+            flex-shrink: 0;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 2;
+        }
+
+        svg.filled {
+            fill: currentColor;
+            stroke: none;
+        }
+
+        iframe {
+            border: none;
+            display: block;
+        }
+
+        #devices {
+            align-items: flex-end;
+            display: inline-flex;
+            gap: 56px;
+            padding: 40px 48px 56px;
+        }
+
+        /* Phone */
+
+        .phone {
+            background: linear-gradient(135deg, #74777e, #2b2c30 30%, #55585e 55%, #222326 80%, #6a6d73);
+            border-radius: 40px;
+            box-shadow: 0 36px 48px -16px rgba(0, 0, 0, 0.5);
+            padding: 3px;
+            position: relative;
+        }
+
+        /* Power button and volume rocker */
+        .phone::before,
+        .phone::after {
+            background: linear-gradient(90deg, #2b2c30, #6a6d73);
+            border-radius: 0 3px 3px 0;
+            content: '';
+            position: absolute;
+            right: -3px;
+            width: 3px;
+        }
+
+        .phone::before {
+            height: 36px;
+            top: 96px;
+        }
+
+        .phone::after {
+            height: 64px;
+            top: 150px;
+        }
+
+        .phone-body {
+            background: #000;
+            border-radius: 37px;
+            padding: 8px;
+        }
+
+        .phone-screen {
+            border-radius: 30px;
+            height: calc(892px * var(--phone-scale));
+            overflow: hidden;
+            position: relative;
+            width: calc(412px * var(--phone-scale));
+        }
+
+        .phone-content {
+            transform: scale(var(--phone-scale));
+            transform-origin: 0 0;
+            width: 412px;
+        }
+
+        .status-bar {
+            align-items: center;
+            background: #000;
+            color: #fff;
+            display: flex;
+            font-size: 15px;
+            font-weight: 600;
+            height: 40px;
+            justify-content: space-between;
+            padding: 0 26px;
+        }
+
+        .status-bar .icons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .camera {
+            background: radial-gradient(circle at 35% 35%, #3a4a66 0, #0d1118 45%, #000 70%);
+            border-radius: 50%;
+            height: 11px;
+            left: 50%;
+            position: absolute;
+            top: 5px;
+            transform: translateX(-50%);
+            width: 11px;
+        }
+
+        .mobile-toolbar {
+            align-items: center;
+            background: var(--browser-dark-color);
+            color: var(--browser-icon-color);
+            display: flex;
+            gap: 16px;
+            height: 56px;
+            padding: 0 12px 0 10px;
+        }
+
+        .tabs-count {
+            align-items: center;
+            border: 2px solid currentColor;
+            border-radius: 5px;
+            display: flex;
+            font-size: 12px;
+            font-weight: 600;
+            height: 18px;
+            justify-content: center;
+            width: 18px;
+        }
+
+        .gesture-bar {
+            align-items: center;
+            background: #121212;
+            display: flex;
+            height: 20px;
+            justify-content: center;
+        }
+
+        .gesture-bar::before {
+            background: #e8eaed;
+            border-radius: 2px;
+            content: '';
+            height: 5px;
+            width: 120px;
+        }
+
+        /* Laptop */
+
+        .laptop {
+            align-items: center;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lid {
+            background: #0b0b0c;
+            border-radius: 18px 18px 6px 6px;
+            box-shadow: 0 0 0 2px #a5a7ac, 0 0 0 3px #6c6e73;
+            padding: 22px 16px 24px;
+            position: relative;
+        }
+
+        .webcam {
+            background: radial-gradient(circle at 35% 35%, #3a4a66 0, #11161f 50%, #000 75%);
+            border-radius: 50%;
+            height: 7px;
+            left: 50%;
+            position: absolute;
+            top: 8px;
+            transform: translateX(-50%);
+            width: 7px;
+        }
+
+        .laptop-screen {
+            height: calc(800px * var(--laptop-scale));
+            overflow: hidden;
+            width: calc(1280px * var(--laptop-scale));
+        }
+
+        .laptop-content {
+            transform: scale(var(--laptop-scale));
+            transform-origin: 0 0;
+            width: 1280px;
+        }
+
+        .base {
+            background: linear-gradient(#f2f3f4, #cfd1d4 25%, #a9abb0 70%, #7b7d82);
+            border-radius: 2px 2px 16px 16px / 2px 2px 12px 12px;
+            box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.5);
+            height: 18px;
+            position: relative;
+            width: calc((1280px * var(--laptop-scale) + 32px) * 1.12);
+        }
+
+        /* Notch to open the lid */
+        .base::before {
+            background: linear-gradient(#8e9095, #c4c6ca);
+            border-radius: 0 0 10px 10px;
+            content: '';
+            height: 7px;
+            left: 50%;
+            position: absolute;
+            top: 0;
+            transform: translateX(-50%);
+            width: 130px;
+        }
+
+        .tab-strip {
+            align-items: flex-end;
+            background: var(--browser-dark-color);
+            color: var(--browser-icon-color);
+            display: flex;
+            gap: 12px;
+            height: 40px;
+            padding: 0 0 0 10px;
+        }
+
+        .tab {
+            align-items: center;
+            background: var(--browser-color);
+            border-radius: 10px 10px 0 0;
+            color: var(--browser-text-color);
+            display: flex;
+            font-size: 13px;
+            gap: 10px;
+            height: 32px;
+            padding: 0 12px;
+            width: 220px;
+        }
+
+        .tab img {
+            height: 16px;
+            width: 16px;
+        }
+
+        .tab svg {
+            color: var(--browser-icon-color);
+            margin-left: auto;
+        }
+
+        .new-tab {
+            align-self: center;
+        }
+
+        .window-controls {
+            align-items: center;
+            align-self: stretch;
+            display: flex;
+            gap: 28px;
+            margin-left: auto;
+            padding: 0 18px;
+        }
+
+        .desktop-toolbar {
+            align-items: center;
+            background: var(--browser-color);
+            color: var(--browser-icon-color);
+            display: flex;
+            gap: 18px;
+            height: 44px;
+            padding: 0 16px;
+        }
+
+        .address {
+            align-items: center;
+            background: var(--browser-dark-color);
+            border-radius: 999px;
+            color: var(--browser-text-color);
+            display: flex;
+            flex: 1;
+            font-size: 14px;
+            gap: 10px;
+            height: 32px;
+            padding: 0 16px;
+        }
+
+        .mobile-toolbar .address {
+            background: var(--browser-color);
+            font-size: 15px;
+            height: 40px;
+        }
+
+        .address svg {
+            color: var(--browser-icon-color);
+        }
+    </style>
+</head>
+
+<body>
+    <div id="devices">
+        <div class="phone">
+            <div class="phone-body">
+                <div class="phone-screen">
+                    <div class="phone-content">
+                        <div class="status-bar">
+                            <span>7:02</span>
+                            <span class="icons">
+                                <svg width="16" height="16" viewBox="0 0 24 24" class="filled"><rect x="2" y="16" width="4" height="6" rx="1" fill="#fff" /><rect x="8" y="12" width="4" height="10" rx="1" fill="#fff" /><rect x="14" y="7" width="4" height="15" rx="1" fill="#fff" /><rect x="20" y="2" width="3" height="20" rx="1" fill="#fff" /></svg>
+                                <svg width="16" height="16" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" /><circle cx="12" cy="19.5" r="1" fill="#fff" /></svg>
+                                <svg width="22" height="16" viewBox="0 0 26 16" stroke-width="1.5"><rect x="1" y="2" width="21" height="12" rx="3" /><rect x="3" y="4" width="13" height="8" rx="1.5" fill="#fff" stroke="none" /><path d="M24.5 6v4" stroke-width="2" /></svg>
+                            </span>
+                        </div>
+                        <div class="mobile-toolbar">
+                            <div class="address">
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" /><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" /></svg>
+                                <span>tuna.example.com</span>
+                            </div>
+                            <span class="tabs-count">1</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" class="filled"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+                        </div>
+                        <iframe src="/" width="412" height="776" scrolling="no"></iframe>
+                        <div class="gesture-bar"></div>
+                    </div>
+                    <span class="camera"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="laptop">
+            <div class="lid">
+                <span class="webcam"></span>
+                <div class="laptop-screen">
+                    <div class="laptop-content">
+                        <div class="tab-strip">
+                            <div class="tab">
+                                <img src="/images/app-icon.png" />
+                                <span>Tuna</span>
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+                            </div>
+                            <svg class="new-tab" width="18" height="18" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+                            <span class="window-controls">
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M4 12h16" /></svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1" /></svg>
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                            </span>
+                        </div>
+                        <div class="desktop-toolbar">
+                            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+                            <svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5" /></svg>
+                            <div class="address">
+                                <svg width="14" height="14" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" /><rect x="5" y="11" width="14" height="10" rx="2" fill="currentColor" /></svg>
+                                <span>tuna.example.com</span>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" class="filled"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
+                        </div>
+                        <iframe src="/" width="1280" height="716" scrolling="no"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="base"></div>
+        </div>
+    </div>
+</body>
+
+</html>

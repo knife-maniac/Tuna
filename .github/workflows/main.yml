@@ -37,7 +37,7 @@ jobs:
           FTP_PATH="$path" npm run deploy:client
         done
 
-  screenshots:
+  screenshot:
     runs-on: ubuntu-latest
 
     permissions:
@@ -55,9 +55,10 @@ jobs:
     - name: Install all dependencies
       run: |
         npm ci
-        npx -y playwright@1.66.0 install --with-deps chromium
+        npm install --no-save playwright@1.66.0
+        npx playwright install --with-deps chromium
 
-    # Dates are moved to now, so that the screenshots always show a fresh digest
+    # Dates are moved to now, so that the screenshot always shows a fresh digest
     - name: Start dev server with the showcase digest
       run: |
         cp -r sample/showcase "$RUNNER_TEMP/showcase"
@@ -74,17 +75,16 @@ jobs:
         npm run dev -- "$RUNNER_TEMP/showcase" &
         curl --silent --retry 10 --retry-connrefused --output /dev/null http://localhost:8080/
 
-    - name: Take screenshots
+    - name: Take screenshot
       run: |
-        mkdir screenshots
-        npx -y playwright@1.66.0 screenshot --viewport-size=1280,800 --wait-for-timeout=1000 http://localhost:8080/ screenshots/desktop.png
-        npx -y playwright@1.66.0 screenshot --device="Pixel 7" --wait-for-timeout=1000 http://localhost:8080/ screenshots/mobile.png
+        mkdir screenshot
+        node sample/showcase/screenshot.js screenshot/screenshot.png
 
-    # The screenshots branch only holds the last screenshots, the README shows them from there
-    - name: Publish screenshots on the screenshots branch
-      working-directory: screenshots
+    # The screenshot branch only holds the last screenshot, the README shows it from there
+    - name: Publish screenshot on the screenshot branch
+      working-directory: screenshot
       run: |
-        git init --initial-branch=screenshots
+        git init --initial-branch=screenshot
         git add .
-        git -c user.name='github-actions[bot]' -c user.email='41898213+github-actions[bot]@users.noreply.github.com' commit --message="Updated screenshots from ${GITHUB_SHA::7}"
-        git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
+        git -c user.name='github-actions[bot]' -c user.email='41898213+github-actions[bot]@users.noreply.github.com' commit --message="Updated screenshot from ${GITHUB_SHA::7}"
+        git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshot
