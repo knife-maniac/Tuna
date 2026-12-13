@@ -1,0 +1,89 @@
+name: Tuna CI/CD
+
+on:
+  push:
+
+# One run at a time, so two pushes never upload to the same place together
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  deploy-client:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Clone git repository under $GITHUB_WORKSPACE
+      uses: actions/checkout@v7
+
+    - name: Use Node.js 26
+      uses: actions/setup-node@v7
+      with:
+        node-version: 26
+
+    - name: Install all dependencies
+      run: npm ci
+
+    # FTP_PATHS holds one path per line.
+    - name: Deploy web viewer on every location
+      env:
+        FTP_HOST: ${{ secrets.FTP_HOST }}
+        FTP_USER: ${{ secrets.FTP_USER }}
+        FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        FTP_PATHS: ${{ secrets.FTP_PATHS }}
+      run: |
+        for path in $FTP_PATHS; do
+          echo "::add-mask::$path"
+          FTP_PATH="$path" npm run deploy:client
+        done
+
+  screenshots:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+    - name: Clone git repository under $GITHUB_WORKSPACE
+      uses: actions/checkout@v7
+
+    - name: Use Node.js 26
+      uses: actions/setup-node@v7
+      with:
+        node-version: 26
+
+    - name: Install all dependencies
+      run: |
+        npm ci
+        npx -y playwright@1.66.0 install --with-deps chromium
+
+    # Dates are moved to now, so that the screenshots always show a fresh digest
+    - name: Start dev server with the showcase digest
+      run: |
+        cp -r sample/showcase "$RUNNER_TEMP/showcase"
+        node -e "
+          const fs = require('fs');
+          const file = process.argv[1];
+          const digest = JSON.parse(fs.readFileSync(file));
+          const shiftInMs = Date.now() - Date.parse(digest.fetchedAt);
+          const shift = date => new Date(Date.parse(date) + shiftInMs).toISOString();
+          digest.fetchedAt = shift(digest.fetchedAt);
+          digest.items.forEach(item => item.pubDate = shift(item.pubDate));
+          fs.writeFileSync(file, JSON.stringify(digest));
+        " "$RUNNER_TEMP/showcase/feed.json"
+        npm run dev -- "$RUNNER_TEMP/showcase" &
+        curl --silent --retry 10 --retry-connrefused --output /dev/null http://localhost:8080/
+
+    - name: Take screenshots
+      run: |
+        mkdir screenshots
+        npx -y playwright@1.66.0 screenshots --viewport-size=1280,800 --wait-for-timeout=1000 http://localhost:8080/ screenshots/desktop.png
+        npx -y playwright@1.66.0 screenshots --device="Pixel 7" --wait-for-timeout=1000 http://localhost:8080/ screenshots/mobile.png
+
+    # The screenshots branch only holds the last screenshots, the README shows them from there
+    - name: Publish screenshots on the screenshots branch
+      working-directory: screenshots
+      run: |
+        git init --initial-branch=screenshots
+        git add .
+        git -c user.name='github-actions[bot]' -c user.email='41898213+github-actions[bot]@users.noreply.github.com' commit --message="Updated screenshots from ${GITHUB_SHA::7}"
+        git push --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots

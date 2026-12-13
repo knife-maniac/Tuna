@@ -26,7 +26,8 @@ Hence a wealth of information creates a poverty of attention.<br/><br/>
 **Tuna** (_**T**he **U**ltimate **N**ews **A**ggregator_) fetches the RSS and Atom feeds you choose, trims them with your own rules, and publishes a small, finite digest to a static web page you host yourself.
 
 <p align="center">
-  <img src="sample/screenshot.png" width="800" alt="Tuna web viewer showing a digest of news items" />
+  <img src="https://raw.githubusercontent.com/knife-maniac/Tuna/screenshot/desktop.png" width="600" alt="Tuna web viewer on desktop, showing a digest of news items" />
+  <img src="https://raw.githubusercontent.com/knife-maniac/Tuna/screenshot/mobile.png" width="184" alt="Tuna web viewer on mobile" />
 </p>
 
 ## The problem
