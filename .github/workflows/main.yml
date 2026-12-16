@@ -72,7 +72,7 @@ jobs:
           digest.items.forEach(item => item.pubDate = shift(item.pubDate));
           fs.writeFileSync(file, JSON.stringify(digest));
         " "$RUNNER_TEMP/showcase/feed.json"
-        npm run dev -- "$RUNNER_TEMP/showcase" &
+        npm run mockup -- "$RUNNER_TEMP/showcase" &
         curl --silent --retry 10 --retry-connrefused --output /dev/null http://localhost:8080/
 
     - name: Take screenshot
