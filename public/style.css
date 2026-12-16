@@ -33,16 +33,16 @@ header a.icon {
     display: none;
 }
 
-.item:has(img.thumbnail) {
-    grid-column: span 1;
-    grid-row: span 2;
+/* Masonry: items span as many 1px rows as their height (set in index.js) */
+#items {
+    align-items: start;
+    grid-auto-rows: 1px;
 }
 
 .item img.thumbnail {
     background: var(--thumbnail-background-color);
     border-radius: var(--border-radius);
     cursor: zoom-in;
-    height: 10rem;
     max-width: 100%;
     object-fit: cover;
     width: 100%;

@@ -127,11 +127,17 @@ async function load() {
             document.getElementById('errors-count').textContent = errorsCount;
         }
 
+        // Masonry: each item spans as many 1px rows as its height
+        const observer = new ResizeObserver(entries => entries.forEach(({ target }) => {
+            target.style.gridRowEnd = `span ${Math.ceil(target.getBoundingClientRect().height)}`;
+        }));
+
         // Create and append list items for each feed item
         items.forEach(item => {
             const feed = feeds.find(f => f.feedData.url === item.feedUrl) || { feedData: {} };
             const li = createItemElement(item, feed.feedData);
             list.appendChild(li);
+            observer.observe(li);
         });
     } catch (err) {
         status.textContent = 'Failed to load feed items';
