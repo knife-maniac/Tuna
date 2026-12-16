@@ -6,6 +6,16 @@
 <head>
     <title>Tuna screenshot</title>
     <meta charset="utf-8" />
+    <script>
+        const LAPTOP_SCROLL_IN_PX = 550;
+
+        // Scrolled down, the laptop shows a masonry in use, with columns that do not all start at the same height
+        function scrollLaptop(iframe) {
+            // Items and images load after the frame, so scroll again each time the page grows
+            const viewer = iframe.contentWindow;
+            new ResizeObserver(() => viewer.scrollTo(0, LAPTOP_SCROLL_IN_PX)).observe(viewer.document.body);
+        }
+    </script>
     <style>
         @font-face {
             font-family: 'Montserrat';
@@ -370,7 +380,7 @@
                             </div>
                             <svg width="20" height="20" viewBox="0 0 24 24" class="filled"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg>
                         </div>
-                        <iframe src="/" width="1280" height="716" scrolling="no"></iframe>
+                        <iframe src="/" width="1280" height="716" scrolling="no" onload="scrollLaptop(this)"></iframe>
                     </div>
                 </div>
             </div>

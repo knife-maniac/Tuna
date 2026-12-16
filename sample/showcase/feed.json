@@ -1,130 +1,300 @@
 {
-  "fetchedAt": "2026-12-13T07:00:00.000Z",
-  "timeToFetchInMs": 2345,
+  "fetchedAt": "2026-12-16T21:00:00.000Z",
+  "timeToFetchInMs": 3701,
   "feeds": [
     {
       "feedData": {
-        "name": "Orbit Weekly",
-        "url": "https://orbit-weekly.example/feed.xml",
-        "feedTitle": "Orbit Weekly",
-        "feedIcon": "media/icon-orbit.svg",
-        "feedHomeLink": "https://orbit-weekly.example/"
+        "name": "Pathé",
+        "url": "https://www.pathe.fr/",
+        "feedTitle": "Pathé Chavant",
+        "feedIcon": "media/icon-pathe.ico",
+        "feedHomeLink": "https://www.pathe.fr/"
       }
     },
     {
       "feedData": {
-        "name": "Earth Science Today",
-        "url": "https://earth-science.example/rss",
-        "feedTitle": "Earth Science Today",
-        "feedIcon": "media/icon-earth.svg",
-        "feedHomeLink": "https://earth-science.example/"
+        "name": "Ars Technica",
+        "url": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+        "feedTitle": "Biz & IT - Ars Technica",
+        "feedIcon": "media/icon-ars-technica.png",
+        "feedHomeLink": "https://arstechnica.com"
       }
     },
     {
       "feedData": {
-        "name": "Wild Planet",
-        "url": "https://wild-planet.example/atom.xml",
-        "feedTitle": "Wild Planet",
-        "feedIcon": "media/icon-wild.svg",
-        "feedHomeLink": "https://wild-planet.example/"
+        "name": "Anil Dash",
+        "url": "https://www.anildash.com/feed.xml",
+        "feedTitle": "Anil Dash",
+        "feedIcon": "media/icon-anil-dash.png",
+        "feedHomeLink": "https://www.anildash.com/"
       }
     },
     {
       "feedData": {
-        "name": "Aerospace Digest",
-        "url": "https://aerospace-digest.example/feed",
-        "feedTitle": "Aerospace Digest",
-        "feedIcon": "media/icon-aero.svg",
-        "feedHomeLink": "https://aerospace-digest.example/"
+        "name": "Colossal",
+        "url": "https://www.thisiscolossal.com/feed/",
+        "feedTitle": "Colossal",
+        "feedIcon": "media/icon-colossal.png",
+        "feedHomeLink": "https://www.thisiscolossal.com/"
       }
     },
     {
       "feedData": {
-        "name": "Night Sky",
-        "url": "https://night-sky.example/rss.xml",
-        "feedTitle": "Night Sky",
-        "feedIcon": "media/icon-sky.svg",
-        "feedHomeLink": "https://night-sky.example/"
+        "name": "NASA Image of the Day",
+        "url": "https://www.nasa.gov/feeds/iotd-feed/",
+        "feedTitle": "NASA Image of the Day",
+        "feedIcon": "media/icon-nasa-image-of-the-day.ico",
+        "feedHomeLink": "https://www.nasa.gov/image-of-the-day/"
       }
     },
     {
       "feedData": {
-        "name": "The Long Read",
-        "url": "https://long-read.example/feed.xml",
-        "feedTitle": "The Long Read",
-        "feedIcon": "media/icon-read.svg",
-        "feedHomeLink": "https://long-read.example/"
+        "name": "My Modern Met",
+        "url": "https://mymodernmet.com/feed/",
+        "feedTitle": "My Modern Met",
+        "feedIcon": "media/icon-my-modern-met.png",
+        "feedHomeLink": "https://mymodernmet.com/"
+      }
+    },
+    {
+      "feedData": {
+        "name": "New Atlas",
+        "url": "https://newatlas.com/index.rss",
+        "feedTitle": "New Atlas: Technology-Science-Innovation-Outdoor News",
+        "feedIcon": "media/icon-new-atlas.png",
+        "feedHomeLink": "https://newatlas.com/"
+      }
+    },
+    {
+      "feedData": {
+        "name": "Hackaday",
+        "url": "https://hackaday.com/blog/feed/",
+        "feedTitle": "Blog – Hackaday",
+        "feedIcon": "media/icon-hackaday.ico",
+        "feedHomeLink": "https://hackaday.com"
+      }
+    },
+    {
+      "feedData": {
+        "name": "The Verge",
+        "url": "https://www.theverge.com/rss/entertainment/index.xml",
+        "feedTitle": "Entertainment | The Verge",
+        "feedIcon": "media/icon-the-verge.png",
+        "feedHomeLink": "https://www.theverge.com/entertainment"
+      }
+    },
+    {
+      "feedData": {
+        "name": "Letterboxd Journal",
+        "url": "https://letterboxd.com/journal/rss/",
+        "feedTitle": "Letterboxd Journal",
+        "feedIcon": "media/icon-letterboxd-journal.ico",
+        "feedHomeLink": "https://letterboxd.com/journal/"
+      }
+    },
+    {
+      "feedData": {
+        "name": "NASA Earth Observatory",
+        "url": "https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss",
+        "feedTitle": "NASA Science",
+        "feedIcon": "media/icon-nasa-earth-observatory.ico",
+        "feedHomeLink": "https://science.nasa.gov"
+      }
+    },
+    {
+      "feedData": {
+        "name": "Universe Today",
+        "url": "https://www.universetoday.com/feed/",
+        "feedTitle": "Universe Today",
+        "feedIcon": "media/icon-universe-today.ico",
+        "feedHomeLink": "https://www.universetoday.com"
+      }
+    },
+    {
+      "feedData": {
+        "name": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+        "feedTitle": "IEEE Spectrum",
+        "feedIcon": "media/icon-ieee-spectrum.png",
+        "feedHomeLink": "https://spectrum.ieee.org/"
+      }
+    },
+    {
+      "feedData": {
+        "name": "Dezeen",
+        "url": "https://www.dezeen.com/feed/",
+        "feedTitle": "Dezeen",
+        "feedIcon": "media/icon-dezeen.ico",
+        "feedHomeLink": "https://www.dezeen.com/"
+      }
+    },
+    {
+      "feedData": {
+        "name": "Science News",
+        "url": "https://www.sciencenews.org/feed",
+        "feedTitle": "Science News",
+        "feedIcon": "media/icon-science-news.jpg",
+        "feedHomeLink": "https://www.sciencenews.org"
+      }
+    },
+    {
+      "feedData": {
+        "name": "DPReview",
+        "url": "https://www.dpreview.com/feed/",
+        "feedTitle": "DPReview",
+        "feedIcon": "media/icon-dpreview.png",
+        "feedHomeLink": "https://www.dpreview.com/"
       }
     }
   ],
   "items": [
     {
-      "feedUrl": "https://orbit-weekly.example/feed.xml",
-      "title": "A night launch lights up the Florida coast",
-      "link": "https://commons.wikimedia.org/wiki/File%3AArtemis_I_Launch_%28NHQ202211160014%29.jpg",
-      "image": "media/launch.jpg",
-      "pubDate": "2026-12-13T06:40:00.000Z"
+            "feedUrl": "https://www.sciencenews.org/feed",
+      "title": "Struggling to learn? You’re probably doing it right",
+      "link": "https://www.sciencenews.org/article/learning-skills-effort-work-tech",
+      "image": "media/learning.jpg",
+      "pubDate": "2026-12-16T18:00:00.000Z"
     },
     {
-      "feedUrl": "https://long-read.example/feed.xml",
-      "title": "A week without notifications: notes from a small experiment",
-      "link": "https://long-read.example/a-week-without-notifications-notes-from-a-small-experiment",
-      "pubDate": "2026-12-13T06:05:00.000Z"
+            "feedUrl": "https://www.universetoday.com/feed/",
+      "title": "Trappist-1 System Could Be Plagued By False Positive Biosignatures, Says Paper",
+      "link": "https://www.universetoday.com/articles/trappist-1-system-could-be-plagued-by-false-positive-biosignatures-says-paper",
+      "image": "media/trappist.jpg",
+      "pubDate": "2026-12-16T18:00:00.000Z"
     },
     {
-      "feedUrl": "https://earth-science.example/rss",
-      "title": "Lava fountains reshape the eastern rift zone",
-      "link": "https://commons.wikimedia.org/wiki/File%3AUSGS_K%C4%ABlauea_multimediaFile-2059_%282018-05-19%29.jpg",
-      "image": "media/volcano.jpg",
-      "pubDate": "2026-12-13T05:30:00.000Z"
+      "feedUrl": "https://www.dpreview.com/feed/",
+      "title": "Canon G7 X III and Fujifilm X100VI crash Lensrentals’ 2026 top 20",
+      "link": "https://www.dpreview.com/news/canon-g7-x-iii-and-fujifilm-x100vi-crash-lensrentals-2026-top-20/",
+      "image": "media/compact-cameras.jpg",
+      "pubDate": "2026-12-16T16:19:53.000Z"
     },
     {
-      "feedUrl": "https://wild-planet.example/atom.xml",
-      "title": "How bison herds get through the coldest weeks of winter",
-      "link": "https://commons.wikimedia.org/wiki/File%3ABison_in_Snow_-_Flickr_-_YellowstoneNPS.jpg",
-      "image": "media/bison.jpg",
-      "pubDate": "2026-12-13T04:50:00.000Z"
+      "feedUrl": "https://mymodernmet.com/feed/",
+      "title": "NASA’s Roman Space Telescope Reveals a Billion-Pixel Panorama of the Carina Nebula",
+      "link": "https://mymodernmet.com/roman-space-telescope-carina-nebula/?adt_ei={{%20subscriber.email_address%20}}",
+      "image": "media/nebula.jpg",
+      "pubDate": "2026-12-16T15:45:26.000Z"
     },
     {
-      "feedUrl": "https://orbit-weekly.example/feed.xml",
-      "title": "The view from orbit as a hurricane closes in on the coast",
-      "link": "https://commons.wikimedia.org/wiki/File%3AHurricane_Florence_Viewed_from_the_Space_Station.jpg",
-      "image": "media/hurricane.jpg",
-      "pubDate": "2026-12-13T03:15:00.000Z"
+      "feedUrl": "https://newatlas.com/index.rss",
+      "title": "Shape-shifting electric micro-SUV is four cars in one",
+      "link": "https://newatlas.com/automotive/microverdi-electric-micro-suv-swappable-bodies/",
+      "image": "media/micro-suv.jpg",
+      "pubDate": "2026-12-16T15:44:07.000Z"
     },
     {
-      "feedUrl": "https://aerospace-digest.example/feed",
-      "title": "A quiet supersonic jet completes its first test flight",
-      "link": "https://commons.wikimedia.org/wiki/File%3ANASA%E2%80%99s_X-59_in_Flight_with_F-15_Research_Aircraft_Monitoring_%28AFRC2025-0168-030%29.jpg",
-      "image": "media/aircraft.jpg",
-      "pubDate": "2026-12-13T01:20:00.000Z"
+      "feedUrl": "https://mymodernmet.com/feed/",
+      "title": "Farmers Have a Surprisingly Clever Way to Help Orphaned Lambs Get Adopted",
+      "link": "https://mymodernmet.com/orphaned-lamb-grafting/?adt_ei={{%20subscriber.email_address%20}}",
+      "image": "media/lambs.jpg",
+      "pubDate": "2026-12-16T14:50:32.000Z"
     },
     {
-      "feedUrl": "https://wild-planet.example/atom.xml",
-      "title": "Puffins return to their island burrows for the summer",
-      "link": "https://commons.wikimedia.org/wiki/File%3APuffin_flying_%2831754486176%29.jpg",
-      "image": "media/puffin.jpg",
-      "pubDate": "2026-12-12T22:10:00.000Z"
+      "feedUrl": "https://www.theverge.com/rss/entertainment/index.xml",
+      "title": "Playdate is getting a $30 price cut",
+      "link": "https://www.theverge.com/games/1057147/panic-playdate-price-cut",
+      "image": "media/playdate.jpg",
+      "pubDate": "2026-12-16T14:00:00.000Z"
     },
     {
-      "feedUrl": "https://night-sky.example/rss.xml",
-      "title": "Aurora season: what astronauts see from above",
-      "link": "https://commons.wikimedia.org/wiki/File%3AISS-46_Aurora_over_nocturnal_Canada.jpg",
-      "image": "media/aurora.jpg",
-      "pubDate": "2026-12-12T19:00:00.000Z"
+      "feedUrl": "https://www.pathe.fr/",
+      "title": "Dune : Troisième partie (Action, aventure, science fiction - 2h30)",
+      "link": "https://www.pathe.fr/films/dune-troisieme-partie-50828",
+      "image": "media/dune.jpg",
+      "pubDate": "2026-12-16T00:00:25.000Z"
     },
     {
-      "feedUrl": "https://long-read.example/feed.xml",
-      "title": "Why slow news is making a comeback",
-      "link": "https://long-read.example/why-slow-news-is-making-a-comeback",
-      "pubDate": "2026-12-12T17:45:00.000Z"
+      "feedUrl": "https://www.pathe.fr/",
+      "title": "Avengers : Doomsday (Action, aventure - 2h30)",
+      "link": "https://www.pathe.fr/films/avengers-doomsday-19684",
+      "image": "media/avengers.jpg",
+      "pubDate": "2026-12-16T00:00:25.000Z"
     },
     {
-      "feedUrl": "https://night-sky.example/rss.xml",
-      "title": "Dark sky parks: where to see the Milky Way this year",
-      "link": "https://commons.wikimedia.org/wiki/File%3AMilky_Way_Over_Grand_Canyon_National_Park_%2826699128610%29.jpg",
-      "image": "media/milky-way.jpg",
-      "pubDate": "2026-12-12T16:00:00.000Z"
+      "feedUrl": "https://www.anildash.com/feed.xml",
+      "title": "How to install an app on your Commodore 64",
+      "link": "https://www.anildash.com/2026/10/08/install-an-app-commodore-64/",
+      "image": "media/commodore.jpg",
+      "pubDate": "2026-12-15T21:36:56.000Z"
+    },
+    {
+      "feedUrl": "https://www.thisiscolossal.com/feed/",
+      "title": "Zim&Zou Illuminate a Snowy Christmas Village Made Entirely of Paper",
+      "link": "https://www.thisiscolossal.com/2026/12/zim-zou-christmas-village-loop-porsche-paper-sculpture/",
+      "image": "media/paper-village.jpg",
+      "pubDate": "2026-12-15T19:00:00.000Z"
+    },
+    {
+      "feedUrl": "https://hackaday.com/blog/feed/",
+      "title": "Cyberdeck Hides Inside Polly Pocket",
+      "link": "https://hackaday.com/2026/12/16/cyberdeck-hides-inside-polly-pocket/",
+      "image": "media/cyberdeck.jpg",
+      "pubDate": "2026-12-15T17:30:00.000Z"
+    },
+    {
+      "feedUrl": "https://www.thisiscolossal.com/feed/",
+      "title": "Glowing Boulders Merge with Modern Tech in ENESS’ Otherworldly Installations",
+      "link": "https://www.thisiscolossal.com/2026/12/eness-immersive-inflatable-public-installations-technology/",
+      "image": "media/boulders.jpg",
+      "pubDate": "2026-12-15T17:08:09.000Z"
+    },
+    {
+      "feedUrl": "https://www.nasa.gov/feeds/iotd-feed/",
+      "title": "Great Egret at NASA Kennedy",
+      "link": "https://www.nasa.gov/image-detail/afs-8-101-1333/",
+      "image": "media/egret.jpg",
+      "pubDate": "2026-12-15T16:33:00.000Z"
+    },
+    {
+
+      "feedUrl": "https://www.dezeen.com/feed/",
+      "title": "Multi-tone masonry lends \"illusion of lightness\" to Bard College student dormitories",
+      "link": "https://www.dezeen.com/2026/12/16/kpf-civilian-bard-dormitories-new-york/",
+      "image": "media/dormitory.jpg",
+      "pubDate": "2026-12-15T10:01:09.000Z"
+    },
+    {
+      "feedUrl": "https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss",
+      "title": "Many Shades of Lake Magadi",
+      "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
+      "image": "media/lake-magadi.jpg",
+      "pubDate": "2026-12-15T05:01:00.000Z"
+    },
+    {
+      "feedUrl": "https://letterboxd.com/journal/rss/",
+      "title": "Rolling Stones and Baby T-Rexes: on screens and shelves this month",
+      "link": "https://letterboxd.com/journal/shelf-life-december-2026/",
+      "image": "media/baby-t-rex.jpg",
+      "pubDate": "2026-12-14T22:06:58.000Z"
+    },
+    {
+      "feedUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
+      "link": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
+      "image": "media/windows.jpg",
+      "pubDate": "2026-12-14T21:38:06.000Z"
+    },
+    {
+      "feedUrl": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
+      "title": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
+      "link": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
+      "image": "media/painting-robot.jpg",
+      "pubDate": "2026-12-14T15:30:01.000Z"
+    },
+    {
+      "feedUrl": "https://letterboxd.com/journal/rss/",
+      "title": "The World is Changed: on the tangible legacy of The Lord of the Rings: The Fellowship of the Ring at 25",
+      "link": "https://letterboxd.com/journal/lord-of-the-rings-fellowship-of-the-ring-25th-anniversary-retrospective/",
+      "image": "media/fellowship.jpg",
+      "pubDate": "2026-12-10T14:56:30.000Z"
+    },
+    {
+      "feedUrl": "https://www.nasa.gov/feeds/iotd-feed/",
+      "title": "A Colorful View from the International Space Station",
+      "link": "https://www.nasa.gov/image-detail/iss075e0292191/",
+      "image": "media/space-station.jpg",
+      "pubDate": "2026-12-09T18:52:00.000Z"
     }
   ]
 }
