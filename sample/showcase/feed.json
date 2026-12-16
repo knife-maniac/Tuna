@@ -40,15 +40,6 @@
     },
     {
       "feedData": {
-        "name": "NASA Image of the Day",
-        "url": "https://www.nasa.gov/feeds/iotd-feed/",
-        "feedTitle": "NASA Image of the Day",
-        "feedIcon": "media/icon-nasa-image-of-the-day.ico",
-        "feedHomeLink": "https://www.nasa.gov/image-of-the-day/"
-      }
-    },
-    {
-      "feedData": {
         "name": "My Modern Met",
         "url": "https://mymodernmet.com/feed/",
         "feedTitle": "My Modern Met",
@@ -85,47 +76,11 @@
     },
     {
       "feedData": {
-        "name": "Letterboxd Journal",
-        "url": "https://letterboxd.com/journal/rss/",
-        "feedTitle": "Letterboxd Journal",
-        "feedIcon": "media/icon-letterboxd-journal.ico",
-        "feedHomeLink": "https://letterboxd.com/journal/"
-      }
-    },
-    {
-      "feedData": {
-        "name": "NASA Earth Observatory",
-        "url": "https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss",
-        "feedTitle": "NASA Science",
-        "feedIcon": "media/icon-nasa-earth-observatory.ico",
-        "feedHomeLink": "https://science.nasa.gov"
-      }
-    },
-    {
-      "feedData": {
         "name": "Universe Today",
         "url": "https://www.universetoday.com/feed/",
         "feedTitle": "Universe Today",
         "feedIcon": "media/icon-universe-today.ico",
         "feedHomeLink": "https://www.universetoday.com"
-      }
-    },
-    {
-      "feedData": {
-        "name": "IEEE Spectrum",
-        "url": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
-        "feedTitle": "IEEE Spectrum",
-        "feedIcon": "media/icon-ieee-spectrum.png",
-        "feedHomeLink": "https://spectrum.ieee.org/"
-      }
-    },
-    {
-      "feedData": {
-        "name": "Dezeen",
-        "url": "https://www.dezeen.com/feed/",
-        "feedTitle": "Dezeen",
-        "feedIcon": "media/icon-dezeen.ico",
-        "feedHomeLink": "https://www.dezeen.com/"
       }
     },
     {
@@ -149,14 +104,14 @@
   ],
   "items": [
     {
-            "feedUrl": "https://www.sciencenews.org/feed",
+      "feedUrl": "https://www.sciencenews.org/feed",
       "title": "Struggling to learn? You’re probably doing it right",
       "link": "https://www.sciencenews.org/article/learning-skills-effort-work-tech",
       "image": "media/learning.jpg",
       "pubDate": "2026-12-16T18:00:00.000Z"
     },
     {
-            "feedUrl": "https://www.universetoday.com/feed/",
+      "feedUrl": "https://www.universetoday.com/feed/",
       "title": "Trappist-1 System Could Be Plagued By False Positive Biosignatures, Says Paper",
       "link": "https://www.universetoday.com/articles/trappist-1-system-could-be-plagued-by-false-positive-biosignatures-says-paper",
       "image": "media/trappist.jpg",
@@ -184,10 +139,10 @@
       "pubDate": "2026-12-16T15:44:07.000Z"
     },
     {
-      "feedUrl": "https://mymodernmet.com/feed/",
-      "title": "Farmers Have a Surprisingly Clever Way to Help Orphaned Lambs Get Adopted",
-      "link": "https://mymodernmet.com/orphaned-lamb-grafting/?adt_ei={{%20subscriber.email_address%20}}",
-      "image": "media/lambs.jpg",
+      "feedUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab",
+      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
+      "link": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
+      "image": "media/windows.jpg",
       "pubDate": "2026-12-16T14:50:32.000Z"
     },
     {
@@ -231,70 +186,6 @@
       "link": "https://hackaday.com/2026/12/16/cyberdeck-hides-inside-polly-pocket/",
       "image": "media/cyberdeck.jpg",
       "pubDate": "2026-12-15T17:30:00.000Z"
-    },
-    {
-      "feedUrl": "https://www.thisiscolossal.com/feed/",
-      "title": "Glowing Boulders Merge with Modern Tech in ENESS’ Otherworldly Installations",
-      "link": "https://www.thisiscolossal.com/2026/12/eness-immersive-inflatable-public-installations-technology/",
-      "image": "media/boulders.jpg",
-      "pubDate": "2026-12-15T17:08:09.000Z"
-    },
-    {
-      "feedUrl": "https://www.nasa.gov/feeds/iotd-feed/",
-      "title": "Great Egret at NASA Kennedy",
-      "link": "https://www.nasa.gov/image-detail/afs-8-101-1333/",
-      "image": "media/egret.jpg",
-      "pubDate": "2026-12-15T16:33:00.000Z"
-    },
-    {
-
-      "feedUrl": "https://www.dezeen.com/feed/",
-      "title": "Multi-tone masonry lends \"illusion of lightness\" to Bard College student dormitories",
-      "link": "https://www.dezeen.com/2026/12/16/kpf-civilian-bard-dormitories-new-york/",
-      "image": "media/dormitory.jpg",
-      "pubDate": "2026-12-15T10:01:09.000Z"
-    },
-    {
-      "feedUrl": "https://earthobservatory.nasa.gov/feeds/image-of-the-day.rss",
-      "title": "Many Shades of Lake Magadi",
-      "link": "https://science.nasa.gov/earth/earth-observatory/many-shades-of-lake-magadi/",
-      "image": "media/lake-magadi.jpg",
-      "pubDate": "2026-12-15T05:01:00.000Z"
-    },
-    {
-      "feedUrl": "https://letterboxd.com/journal/rss/",
-      "title": "Rolling Stones and Baby T-Rexes: on screens and shelves this month",
-      "link": "https://letterboxd.com/journal/shelf-life-december-2026/",
-      "image": "media/baby-t-rex.jpg",
-      "pubDate": "2026-12-14T22:06:58.000Z"
-    },
-    {
-      "feedUrl": "https://feeds.arstechnica.com/arstechnica/technology-lab",
-      "title": "One of the most critical Windows vulnerabilities ever keeps getting hammered",
-      "link": "https://arstechnica.com/security/2026/12/one-of-the-most-critical-windows-vulnerabilities-ever-keeps-getting-hammered/",
-      "image": "media/windows.jpg",
-      "pubDate": "2026-12-14T21:38:06.000Z"
-    },
-    {
-      "feedUrl": "https://spectrum.ieee.org/feeds/topic/artificial-intelligence.rss",
-      "title": "AI Agents Guide Robot to Paint With More Dynamic Brushstrokes",
-      "link": "https://spectrum.ieee.org/ai-painting-dynamic-brushstroke",
-      "image": "media/painting-robot.jpg",
-      "pubDate": "2026-12-14T15:30:01.000Z"
-    },
-    {
-      "feedUrl": "https://letterboxd.com/journal/rss/",
-      "title": "The World is Changed: on the tangible legacy of The Lord of the Rings: The Fellowship of the Ring at 25",
-      "link": "https://letterboxd.com/journal/lord-of-the-rings-fellowship-of-the-ring-25th-anniversary-retrospective/",
-      "image": "media/fellowship.jpg",
-      "pubDate": "2026-12-10T14:56:30.000Z"
-    },
-    {
-      "feedUrl": "https://www.nasa.gov/feeds/iotd-feed/",
-      "title": "A Colorful View from the International Space Station",
-      "link": "https://www.nasa.gov/image-detail/iss075e0292191/",
-      "image": "media/space-station.jpg",
-      "pubDate": "2026-12-09T18:52:00.000Z"
     }
   ]
 }
