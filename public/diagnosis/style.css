@@ -1,9 +1,6 @@
 html {
-    --background-color-success: #042500;
-    --background-color-success-contrast: #9aff8f;
-    --background-color-error: #3d0000;
-    --background-color-error-contrast: #ff9494;
-    --background-contrast-color: #9f9fa9;
+    --background-color-success: #4aa2ff15;
+    --background-color-error: #ff000015;
 }
 
 #items {
@@ -17,12 +14,10 @@ html {
 
 .item.success {
     background-color: var(--background-color-success);
-    color: var(--background-color-success-contrast);
 }
 
 .item.error {
     background-color: var(--background-color-error);
-    color: var(--background-color-error-contrast);
 }
 
 .item .item-header .feed-source-icon {

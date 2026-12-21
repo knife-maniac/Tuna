@@ -9,8 +9,8 @@ html {
     --background-color: #f7f7f8;
     --background-contrast-color: #9f9fa9;
     --shadow-color: rgba(0, 0, 0, 0.1);
-    --accent-color: #7b96fe;
-    --accent-filter: brightness(0) saturate(100%) invert(54%) sepia(79%) saturate(1018%) hue-rotate(200deg) brightness(99%) contrast(103%);
+    --accent-color: #4aa2ff;
+    --accent-filter: brightness(0) saturate(100%) invert(54%) sepia(45%) saturate(1629%) hue-rotate(188deg) brightness(101%) contrast(101%);
     --link-color: var(--accent-color);
 }
 
@@ -69,6 +69,7 @@ header .title {
 header .title img {
     height: 1.7rem;
     opacity: 1;
+    padding: 0.5rem 0;
 }
 
 header a.title h1 {

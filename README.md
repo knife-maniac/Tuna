@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="public/images/app-icon.png" alt="Tuna logo" width="96" />
-
-<h1>Tuna</h1>
+<img src="public/images/tuna.svg" alt="Tuna logo" width="200" />
 
 <h3>Your news, on your server, without the scroll.</h3>
 
