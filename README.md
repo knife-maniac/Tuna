@@ -4,13 +4,6 @@
 
 <h3>Your news, on your server, without the scroll.</h3>
 
-<blockquote>
-What information consumes is rather obvious: it consumes the attention of its recipients.<br/>
-Hence a wealth of information creates a poverty of attention.<br/><br/>
-— Herbert A. Simon, 1971
-</blockquote>
-
-<br>
 
 [![License: ISC](https://img.shields.io/badge/license-ISC-blue)](LICENSE)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -29,7 +22,7 @@ Hence a wealth of information creates a poverty of attention.<br/><br/>
 
 ## The problem
 
-Today's feeds are built to capture attention, not to inform. Infinite scrolling and instant gratification erode our attention span, opaque algorithms lock us into echo chambers, and behind the scenes, fingerprinting and behavioural metadata are used to map our social networks, build psychographic profiles and sell access to our vulnerabilities, whether to push harmful products or deny needed services.
+Today's feeds are built to capture attention, not to inform. Infinite scrolling and instant gratification erode our attention span, opaque algorithms lock us into echo chambers, and behind the scenes, fingerprinting and behavioural metadata are used to map our social networks, build psychographic profiles and sell access to our vulnerabilities, whether to push harmful products or deny needed services. What a time to be alive!
 
 ## How Tuna answers it
 
