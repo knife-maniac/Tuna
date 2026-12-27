@@ -51,7 +51,7 @@ Today's feeds are built to capture attention, not to inform. Infinite scrolling 
    git clone https://github.com/knife-maniac/Tuna.git && cd Tuna
    npm install
    ```
-2. Configure your feeds and rules in [`src/configuration.ts`](src/configuration.ts).
+2. Configure your feeds and rules in [`config.yaml`](./config.yaml).
 3. Add a `.env` file at the root with your FTP settings:
    ```bash
    FTP_HOST=ftp.my-server.com
@@ -62,8 +62,8 @@ Today's feeds are built to capture attention, not to inform. Infinite scrolling 
    ```
 4. Deploy the web viewer, then build and publish a first digest:
    ```bash
-   npm run deploy:client   # upload the web viewer (public/), once
-   npm run deploy:feed     # build, fetch all feeds and upload feed.json with its images
+   npm run deploy:client   # Upload the web viewer (public/), once
+   npm run deploy:feed     # Fetch all feeds and upload feed.json with its images
    ```
 5. Schedule the digest with cron (here, every morning at 7:00):
    ```bash
@@ -77,7 +77,6 @@ To preview the viewer locally, run `npm run dev` and open http://localhost:8080.
 ## Limitations
 
 - **FTP only**: the digest and the viewer are deployed over FTP(S). Other targets (local folder, SFTP, S3…) are not supported yet.
-- **Rebuild after configuring**: the configuration is written in TypeScript. Run `npm run build` (or `npm run deploy:feed`) after editing it.
 - **No memory between runs**: each run only sees what the feeds currently publish.
 - **Public by default**: anyone who knows your viewer's URL can read your digest.
 

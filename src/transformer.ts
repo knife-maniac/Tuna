@@ -18,7 +18,7 @@ interface ITransformationResult {
     feeds: IFeedTransformationResult[];
 }
 
-function apply(items: IExtractedItem[], rules?: IRules): IExtractedItem[] {
+function apply(items: IExtractedItem[], globalRules?: IRules): IExtractedItem[] {
     // Always sort items by date (newest first)
     items.sort((a, b) => {
         if (!a.pubDate || !b.pubDate) {
@@ -27,13 +27,13 @@ function apply(items: IExtractedItem[], rules?: IRules): IExtractedItem[] {
         return new Date(b.pubDate).getTime() - new Date(a.pubDate).getTime();
     });
 
-    // If no rules are provided, return the original (sorted) items list
-    if (rules === undefined) {
+    // If no global rules are provided, return the original (sorted) items list
+    if (globalRules === undefined) {
         return items;
     }
 
     // Filter by max age
-    const maxAgeInHours = rules.maxAgeInHours;
+    const maxAgeInHours = globalRules.maxAgeInHours;
     if (maxAgeInHours !== undefined) {
         const now = new Date();
         items = items.filter(item => {
@@ -47,17 +47,17 @@ function apply(items: IExtractedItem[], rules?: IRules): IExtractedItem[] {
     }
 
     // Filter by max number of items
-    if (rules.maxNumberOfItems !== undefined) {
-        items = items.slice(0, rules.maxNumberOfItems);
+    if (globalRules.maxNumberOfItems !== undefined) {
+        items = items.slice(0, globalRules.maxNumberOfItems);
     }
 
     // Filter by title
-    if (rules.removeItemsWithTitleIncluding !== undefined) {
+    if (globalRules.removeItemsWithTitleIncluding !== undefined) {
         items = items.filter(item => {
             if (!item.title) {
                 return true;
             }
-            return !rules.removeItemsWithTitleIncluding!.some(substring =>
+            return !globalRules.removeItemsWithTitleIncluding!.some(substring =>
                 item.title!.toLowerCase().includes(substring.toLowerCase())
             );
         });
@@ -82,7 +82,7 @@ export function transform(extractedFeeds: IFeedExtractionResult[], config: IAppC
     });
 
     // Apply global rules to items
-    items = apply(items, config.rules);
+    items = apply(items, config.globalRules);
 
     return { items, feeds };
 }
