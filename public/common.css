@@ -1,39 +1,25 @@
 html {
     --border-radius: 0.5rem;
 
-    --header-color: #ffffff;
-    --title-color: #000000;
-    --border-color: transparent;
-    --main-background-color: #f7f7f8;
-    --main-background-contrast-color: #111;
-    --background-color: #f7f7f8;
-    --background-contrast-color: #9f9fa9;
-    --shadow-color: rgba(0, 0, 0, 0.1);
+    --header-color: #000000;
+    --page-background-color: #121212;
+    --page-background-contrast-color: #ffffff;
     --accent-color: #4aa2ff;
     --accent-filter: brightness(0) saturate(100%) invert(54%) sepia(45%) saturate(1629%) hue-rotate(188deg) brightness(101%) contrast(101%);
     --link-color: var(--accent-color);
 }
 
-html[data-theme=dark] {
-    --header-color: #000000;
-    --title-color: #ffffff;
-    --main-background-color: #121212;
-    --main-background-contrast-color: #ffffff;
-    --background-color: #121212;
-    --shadow-color: transparent;
+body {
+    background: var(--page-background-color);
+    font-family: 'Montserrat';
+    margin: 0;
+    padding: 0;
+    width: 100vw;
 }
 
 @font-face {
     font-family: 'Montserrat';
     src: url(./fonts/Montserrat.ttf);
-}
-
-body {
-    background: var(--main-background-color);
-    font-family: 'Montserrat';
-    margin: 0;
-    padding: 0;
-    width: 100vw;
 }
 
 img,
@@ -49,7 +35,6 @@ body:has(#image-showcase.open) {
 header {
     align-items: center;
     background-color: var(--header-color);
-    box-shadow: 0 0.3rem 1.2rem var(--shadow-color);
     display: flex;
     gap: 1rem;
     padding: 0.5rem 1rem;
@@ -72,13 +57,6 @@ header .title img {
     padding: 0.5rem 0;
 }
 
-header a.title h1 {
-    color: var(--title-color);
-    cursor: pointer;
-    font-size: 2rem;
-    margin: 0;
-}
-
 header a.icon {
     display: flex;
     align-items: center;
@@ -99,7 +77,7 @@ header img:hover {
 }
 
 main {
-    color: var(--background-contrast-color);
+    color: var(--page-background-contrast-color);
     padding: 18px;
 }
 
@@ -141,10 +119,6 @@ main {
 }
 
 .item {
-    background: var(--background-color);
-    border: 1px solid var(--border-color);
-    border-radius: var(--border-radius);
-    box-shadow: 0.3rem 0.3rem 1.2rem var(--shadow-color);
     display: flex;
     flex-direction: column;
     padding: 1rem 0;
@@ -157,7 +131,7 @@ main {
 
 .item .item-header .feed-home-link:hover {
     text-decoration: underline;
-    text-decoration-color: var(--main-background-contrast-color);
+    text-decoration-color: var(--page-background-contrast-color);
 }
 
 .item .item-header,
@@ -174,15 +148,13 @@ main {
 }
 
 .item .item-header .feed-title {
-    color: var(--main-background-contrast-color);
+    color: var(--page-background-contrast-color);
     font-weight: normal;
 }
 
 .item .item-header .score-badge {
     align-items: center;
-    background-color: var(--main-background-color);
     border-radius: 50%;
-    color: var(--main-background-contrast-color);
     display: flex;
     font-size: 0.8rem;
     height: 2rem;

@@ -1,8 +1,4 @@
 html {
-    --thumbnail-background-color: #e7e7e7;
-}
-
-html[data-theme=dark] {
     --thumbnail-background-color: #202020;
 }
 
